@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">Meu Portfólio</div>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Sobre mim</a></li>
+            <li><a href="formacao.html">Formação</a></li>
+            <li><a href="portfolio.html">Portfólio</a></li>
+            <li><a href="contato.html" class="active">Contato</a></li>
+            <li><button id="theme-btn" class="theme-toggle">🌙 Modo Escuro</button></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section>
+            <h1>Entre em Contato</h1>
+            <p style="text-align: center; margin-bottom: 2rem;">Preencha o formulário abaixo para enviar uma mensagem diretamente para mim.</p>
+            
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" placeholder="usuario@dominio.com">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Sua mensagem aqui..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <h2 style="color: var(--accent-color); margin-bottom: 1rem;">Sucesso!</h2>
+            <p id="modal-text">Mensagem enviada com sucesso!</p>
+            <button class="modal-close" id="close-modal">Fechar</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // lógica da validação 
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // impedir o envio real da página para manter só como uma simulação 
+            
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+            
+            const modal = document.getElementById('success-modal');
+            const modalText = document.getElementById('modal-text');
+
+            // expressão que valida o formato de e-mail comum
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Validação do campo vazio
+            if (nome === '' || email === '' || mensagem === '') {
+                alert('Por favor, preencha todos os campos obrigatórios (Nome, E-mail e Mensagem).');
+                return;
+            }
+
+            // Validação de e-mail
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um endereço de e-mail válido (exemplo: usuario@dominio.com).');
+                return;
+            }
+
+            // Simulação do envio
+            modalText.textContent = `Obrigado, ${nome}! Sua mensagem foi enviada com sucesso!`;
+            modal.style.display = 'flex';
+
+            // Limpa os campos do formulário
+            this.reset();
+        });
+
+        // Fechar 
+        document.getElementById('close-modal').addEventListener('click', () => {
+            document.getElementById('success-modal').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
